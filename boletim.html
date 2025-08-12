@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cavalaria do Oeste</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <style>
+    /* Apenas para visualização: esconder a parte de geração enquanto não houver conteúdo gerado */
+    #showOnPrint {
+      display: none;
+      margin-top: 1.5rem;
+    }
+
+    /* Quando imprimir, esconder a área de inputs */
+    @media print {
+      #hideOnPrint {
+        display: none !important;
+      }
+
+      #showOnPrint {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <div class="d-flex align-items-center">
+          <img src="https://cdn.discordapp.com/attachments/1404462545590419466/1404466532506927275/logo_oeste1dsada.png?ex=689b4ae3&is=6899f963&hm=0331d370c97ad6b9484d489164e6fe160d39d76671960caea863769fd8a830de&"
+            alt="" style="width: 125px; height: 100px; padding-right: 0.8em;" class="d-flex align-top">
+          <h2 id="title" class="ms-3">Cavalaria do Oeste</h2>
+        </div>
+      </a>
+    </div>
+  </nav>
+
+  <div class="container" id="container">
+    <!-- Área que será impressa / exibida após gerar -->
+    <section id="showOnPrint">
+      <div class="row mt-3 justify-content-center">
+        <div class="col-2">
+          <img src="https://media.discordapp.net/attachments/1296741826878898237/1404513321079804055/Gemini_Generated_Image_dtlb9tdtlb9tdtlb-removebg-preview_1.png?ex=689b7676&is=689a24f6&hm=c40dd32b19fc6f2a3af1f29f72f7a36bc17602befeee439b3ca1e6d52d703c90&=&format=webp&quality=lossless"
+            alt="Brasão da Cavalaria" width="100%">
+        </div>
+        <div class="col-8 align-self-center">
+          <h5 class="text-center">CAVALARIA DO OESTE</h5>
+        </div>
+        <div class="col-2">
+          <img class="text-start"
+            src="https://cdn.discordapp.com/attachments/1404462545590419466/1404466532506927275/logo_oeste1dsada.png?ex=689b4ae3&is=6899f963&hm=0331d370c97ad6b9484d489164e6fe160d39d76671960caea863769fd8a830de&"
+            alt="Brasão do OesteRP" width="100%">
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-12">
+          <h5 class="text-center">BOLETIM DE OCORRÊNCIA - 1889</h5>
+          <h5 class="fw-bold text-center">CAVALARIA DO OESTE</h5>
+        </div>
+        <hr class="my-3">
+      </div>
+
+      <div id="paragrafo1" class="mt-4">
+        <div class="row mt-3 justify-content-center">
+          <div class="col-md-8">
+            <div id="p1" style="white-space: pre-wrap; font-family: 'Times New Roman', serif;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="paragrafo2" class="mt-4">
+        <div class="row mt-3 mb-5 justify-content-center">
+          <div class="col-md-8">
+            <div id="p2" style="white-space: pre-wrap; font-family: 'Times New Roman', serif;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row d-flex mt-3 justify-content-center">
+        <div class="col-md-auto">
+          <p id="dataAtual" class="fst-italic"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Área de inputs -->
+    <section id="hideOnPrint">
+      <div class="row mt-3">
+        <div class="col-12">
+          <h3 class="text-center">Emissão de Boletim - Cavalaria do Oeste</h3>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <h5>Emissão de boletim:</h5>
+        <div class="col-md-4">
+          <div>
+            <label class="form-label">Nome do denunciante:</label>
+            <input type="text" class="form-control" id="nomePessoa" placeholder="Insira o nome do denunciante.">
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div>
+            <label class="form-label">Data do ocorrido:</label>
+            <!-- usar input date facilita parse para dia/mês -->
+            <input type="date" class="form-control" id="motivoConvoc">
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div>
+            <label class="form-label">Nome do oficial:</label>
+            <input type="text" class="form-control" id="solicitacaoR" placeholder="Insira seu nome.">
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <h5>Relato do ocorrido:</h5>
+        <div class="col-md-8">
+          <label for="relatoPrisao" class="form-label">Conteúdo:</label>
+          <textarea class="form-control" id="relatoPrisao" rows="6" placeholder="Descreva o ocorrido..."></textarea>
+        </div>
+      </div>
+
+      <div class="row my-5 ">
+        <div class="col-12 d-grid">
+          <button type="button" id="btnGerar" class="btn btn-dark" onclick="elaborarOfc()">Gerar documento.</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Meses em português (para formatar a data no modelo 1899)
+    const meses = [
+      'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+      'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+    ];
+
+    function formatarDiaMesAnoPara1899(dateValue) {
+      // dateValue esperado no formato yyyy-mm-dd (input date). Retorna {dia, mes}
+      if (!dateValue) return { dia: '____', mes: '________________' };
+      try {
+        const d = new Date(dateValue + 'T00:00:00'); // evita timezone
+        const dia = d.getDate();
+        const mes = meses[d.getMonth()];
+        return { dia: dia, mes: mes };
+      } catch (e) {
+        return { dia: '____', mes: '________________' };
+      }
+    }
+
+    function preencherLinhaRotulo(rotulo, valor, larguraUnderline = 40) {
+      // Se tiver valor, retorna "Rotulo: VALOR"
+      // Senão retorna com underline grande como no modelo
+      if (valor && valor.trim() !== '') {
+        return `${rotulo}: ${valor}`;
+      } else {
+        return `${rotulo}: ${'_'.repeat(larguraUnderline)}`;
+      }
+    }
+
+    function elaborarOfc() {
+      const nomeDenunciante = document.getElementById('nomePessoa').value;
+      const dataOcorridoValue = document.getElementById('motivoConvoc').value; // yyyy-mm-dd
+      const nomeOficial = document.getElementById('solicitacaoR').value;
+      const relatoTexto = document.getElementById('relatoPrisao').value;
+
+      const { dia, mes } = formatarDiaMesAnoPara1899(dataOcorridoValue);
+
+      // Montar p1 (cabeçalho com campos)
+      const linhaTitulo = 'BOLETIM DE OCORRÊNCIA\n\n';
+      const linhaNome = preencherLinhaRotulo('Nome do Denunciante', nomeDenunciante);
+      const linhaData = `Data do Ocorrido: ${dia} de ${mes} do ano de 1899`;
+      const linhaOficial = preencherLinhaRotulo('Nome do Oficial', nomeOficial);
+
+      const p1 = `${linhaTitulo}${linhaNome}\n\n${linhaData}\n\n${linhaOficial}\n\nRelato do Ocorrido:\n`;
+
+      // Montar p2 (relato e lavrado)
+      // preservar quebras de linha do relato
+      const relatoFormatado = relatoTexto && relatoTexto.trim() !== '' ? relatoTexto : '____________________________________________________________\n\n';
+      const lavrado = `\n\nLavrado e registrado neste dia ${dia} do mês de ${mes} do ano de 1899.`;
+
+      // Preencher na página
+      document.getElementById('p1').textContent = p1;
+      // p2 com relato e lavrado
+      document.getElementById('p2').textContent = relatoFormatado + lavrado;
+
+      // Mostrar a seção de visualização/impressão
+      document.getElementById('showOnPrint').style.display = 'block';
+      // rolar para visualização
+      document.getElementById('showOnPrint').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+
+</html>

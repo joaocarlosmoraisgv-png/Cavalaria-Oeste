@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cavalaria do Oeste</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <style>
+        /* Inicialmente oculta o documento */
+        #showOnPrint {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="d-flex align-items-center">
+                    <img src="https://cdn.discordapp.com/attachments/1404462545590419466/1404466532506927275/logo_oeste1dsada.png?ex=689b4ae3&is=6899f963&hm=0331d370c97ad6b9484d489164e6fe160d39d76671960caea863769fd8a830de&"
+                        alt="" style="width: 125px; height: 100px; padding-right: 0.8em;" class="d-flex align-top" />
+                    <h2 id="title" class="ms-3">Cavalaria do Oeste</h2>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container" id="container">
+        <section id="showOnPrint">
+            <div class="row mt-3 justify-content-center">
+                <div class="col-2">
+                    <img src="https://cdn.discordapp.com/attachments/1404462545590419466/1404466532506927275/logo_oeste1dsada.png?ex=689b4ae3&is=6899f963&hm=0331d370c97ad6b9484d489164e6fe160d39d76671960caea863769fd8a830de&"
+                        alt="Brasão do Estado de São Paulo" width="100%" />
+                </div>
+                <div class="col-8 align-self-center ">
+                    <h5 class="text-center">CAVALARIA DO OESTE</h5>
+                    <h5 class="fw-bold text-center"></h5>
+                </div>
+                <div class="col-2">
+                    <img class="text-start"
+                        src="https://media.discordapp.net/attachments/1296741826878898237/1404513321079804055/Gemini_Generated_Image_dtlb9tdtlb9tdtlb-removebg-preview_1.png?ex=689b7676&is=689a24f6&hm=c40dd32b19fc6f2a3af1f29f72f7a36bc17602befeee439b3ca1e6d52d703c90&"
+                        alt="Brasão da Polícia Civil do Estado de São Paulo" width="100%" />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-12">
+                    <h5 class="text-center">COMUNICADO OFICIAL</h5>
+                    <h5 class="fw-bold text-center">COMITÊ DA CAVALARIA DO OESTE</h5>
+                </div>
+                <hr class="my-3" />
+            </div>
+
+            <div id="paragrafo1" class="mt-4">
+                <div class="row mt-3 justify-content-center">
+                    <div class="col-md-6">
+                        <p id="p1"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="paragrafo2" class="mt-4">
+                <div class="row mt-3 mb-5 justify-content-center">
+                    <div class="col-md-6">
+                        <p id="p2"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row d-flex justify-content-center mt-5 text-center">
+                <div class="col-6 assinaturas">
+                    <p class="assinaturaResp" id="assinaturaResp"></p>
+                    <hr />
+                    <p class="fw-bold">Assinatura do Responsável</p>
+                    <p id="cargoRespDocumento" class="fst-italic mt-2"></p>
+                </div>
+            </div>
+
+            <div class="row d-flex mt-3 justify-content-center">
+                <div class="col-md-auto">
+                    <p id="dataAtual" class="fst-italic"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="hideOnPrint">
+            <div class="row mt-3">
+                <div class="col-12">
+                    <h3 class="text-center">Ofício promoção - Cavalaria do Oeste</h3>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <h5>Emissão de promoção:</h5>
+                <div class="col-md-3">
+                    <div>
+                        <label for="nomePessoa" class="form-label">Nome do responsável:</label>
+                        <input type="text" class="form-control" id="nomePessoa" placeholder="Insira o nome do autor." />
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div>
+                        <label for="cargoResponsavel" class="form-label">Cargo do responsável:</label>
+                        <input type="text" class="form-control" id="cargoResponsavel" placeholder="Insira o cargo do responsável." />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div>
+                        <label for="motivoConvoc" class="form-label">Nome do promovido:</label>
+                        <input type="text" class="form-control" id="motivoConvoc" placeholder="Insira o nome do promovido." />
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <div>
+                        <label for="cargoPunido" class="form-label">Cargo anterior:</label>
+                        <input type="text" class="form-control" id="cargoPunido" placeholder="Insira o cargo anterior." />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div>
+                        <label for="funcaoAtual" class="form-label">Cargo promovido:</label>
+                        <input type="text" class="form-control" id="funcaoAtual" placeholder="Insira cargo promovido." />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campo único para data -->
+            <div class="row mt-3">
+                <div class="col-md-4">
+                    <label for="dataPromocao" class="form-label">Data da promoção:</label>
+                    <input type="date" class="form-control" id="dataPromocao" />
+                </div>
+            </div>
+
+            <div class="row my-5 ">
+                <div class="col-12 d-grid">
+                    <button type="button" id="btnGerar" class="btn btn-dark" onclick="elaborarUp()">Gerar documento.</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function elaborarUp() {
+            const nomeResp = document.getElementById('nomePessoa').value.trim();
+            const cargoResp = document.getElementById('cargoResponsavel').value.trim();
+            const nomePromo = document.getElementById('motivoConvoc').value.trim();
+            const cargoAnterior = document.getElementById('cargoPunido').value.trim();
+            const cargoPromovido = document.getElementById('funcaoAtual').value.trim();
+            const dataInput = document.getElementById('dataPromocao').value;
+
+            if (!nomeResp || !cargoResp || !nomePromo || !cargoAnterior || !cargoPromovido) {
+                alert('Por favor, preencha todos os campos antes de gerar o documento.');
+                return;
+            }
+
+            if (!dataInput) {
+                alert('Por favor, informe a data da promoção.');
+                return;
+            }
+
+            // dataInput no formato yyyy-mm-dd
+            const partes = dataInput.split('-');
+            const ano = partes[0];
+            const mesNumero = parseInt(partes[1], 10);
+            const dia = parseInt(partes[2], 10);
+
+            const meses = [
+                'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+                'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
+            ];
+            const mes = meses[mesNumero - 1];
+
+            const texto1 = `Por meio deste, informamos que, após criteriosa avaliação de seus méritos, conduta e serviços prestados, Vossa Senhoria <strong>${nomePromo}</strong> está oficialmente promovido ao cargo de <strong>${cargoPromovido}</strong>.`;
+
+            const texto2 = `
+                <strong>Dados da Promoção:</strong><br><br>
+                Nome do responsável: ${nomeResp}<br>
+                Cargo do responsável: ${cargoResp}<br>
+                Data da promoção: ${dia} de ${mes} de ${ano}<br>
+                Cargo anterior: ${cargoAnterior}<br>
+                Cargo promovido: ${cargoPromovido}<br><br>
+                Esta promoção é justa homenagem ao seu desempenho exemplar e dedicação irrepreensível às atribuições da Corporação. Desejamos sucesso em suas novas funções e confiamos na continuidade de seu valioso serviço.<br><br>
+                Lavrado e firmado aos ${dia} dias do mês de ${mes} do ano de ${ano}.
+            `;
+
+            // Preencher texto
+            document.getElementById('p1').innerHTML = texto1;
+            document.getElementById('p2').innerHTML = texto2;
+            document.getElementById('assinaturaResp').textContent = nomeResp;
+            document.getElementById('cargoRespDocumento').textContent = cargoResp;
+
+            // Mostrar o documento
+            document.getElementById('showOnPrint').style.display = 'block';
+
+            // Opcional: esconder o formulário depois de gerar (descomente se quiser)
+            // document.getElementById('hideOnPrint').style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

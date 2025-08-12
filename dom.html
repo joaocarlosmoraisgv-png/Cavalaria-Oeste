@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cavalaria do Oeste</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <style>
+        /* Inicialmente oculta o documento */
+        #showOnPrint {
+            display: none;
+        }
+
+        /* Centralizar assinatura */
+        .assinaturas {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Just an image -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <div class="d-flex align-items-center">
+                    <img src="https://cdn.discordapp.com/attachments/1404462545590419466/1404466532506927275/logo_oeste1dsada.png?ex=689b4ae3&is=6899f963&hm=0331d370c97ad6b9484d489164e6fe160d39d76671960caea863769fd8a830de&"
+                        alt="" style="width: 125px; height: 100px; padding-right: 0.8em;" class="d-flex align-top" />
+                    <h2 id="title" class="ms-3">Cavlaria do Oeste</h2>
+                </div>
+            </a>
+
+        </div>
+    </nav>
+    <div class="container" id="container">
+        <!-- Modal -->
+        <div class="modal fade" id="modalFoto" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+            aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="staticBackdropLabel">Foto do Ofício</h5>
+                        <button type="button" id="fecharModal" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Clique com o botão direito e copie a imagem.</p>
+                        <div id="fotoPrisao"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="fecharModal1">Fechar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section id="showOnPrint">
+            <div class="row mt-3 justify-content-center">
+                <div class="col-2">
+                    <img src="https://media.discordapp.net/attachments/1296741826878898237/1404513321079804055/Gemini_Generated_Image_dtlb9tdtlb9tdtlb-removebg-preview_1.png?ex=689b7676&is=689a24f6&hm=c40dd32b19fc6f2a3af1f29f72f7a36bc17602befeee439b3ca1e6d52d703c90&=&format=webp&quality=lossless"
+                        alt="Brasão do Estado de São Paulo" width="100%" />
+                </div>
+                <div class="col-8 align-self-center ">
+                    <h5 class="text-center">CAVALARIA DO OESTE</h5>
+                    <h5 class="fw-bold text-center"></h5>
+                </div>
+                <div class="col-2">
+                    <img class="text-start"
+                        src="https://media.discordapp.net/attachments/1404462545590419466/1404466532506927275/logo_oeste1dsada.png?ex=689b4ae3&is=6899f963&hm=0331d370c97ad6b9484d489164e6fe160d39d76671960caea863769fd8a830de&=&format=webp&quality=lossless&width=968&height=968"
+                        alt="Brasão da Polícia Civil do Estado de São Paulo" width="100%" />
+                </div>
+
+            </div>
+            <div class="row mb-3">
+                <div class="col-12">
+                    <h5 class="text-center">COMUNICADO OFICIAL</h5>
+                    <h5 class="fw-bold text-center">ALTO COMANDO - CAVALARIA DO OESTE</h5>
+                </div>
+                <hr class="my-3" />
+            </div>
+            <div id="paragrafo1" class="mt-4">
+                <div class="row mt-3 justify-content-center">
+                    <div class="col-md-6">
+                        <p id="p1"></p>
+                    </div>
+                </div>
+            </div>
+            <div id="paragrafo2" class="mt-4">
+                <div class="row mt-3 mb-5 justify-content-center">
+                    <div class="col-md-6">
+                        <p id="p2"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="row d-flex justify-content-center mt-5">
+                <div class="col-4 ms-3 assinaturas">
+                    <p class="assinaturaResp" id="assinaturaResp"></p>
+                    <hr />
+                    <p id="assinatura" class="fw-bold">Assinatura do Responsável</p>
+                    <p id="cargoAssinatura" class="fst-italic"></p>
+                </div>
+            </div>
+            <div class="row d-flex mt-3 justify-content-center">
+                <div class="col-md-auto">
+                    <p id="dataAtual" class="fst-italic"></p>
+                </div>
+            </div>
+        </section>
+        <section id="hideOnPrint">
+            <div class="row mt-3">
+                <div class="col-12">
+                    <h3 class="text-center">Emissão de documentos oficiais - Cavalaria do Oeste</h3>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <p class="text-center">Preencha abaixo para a elaboração do documento.</p>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <h5>Emissão de documento oficial:</h5>
+                <div class="col-md-6">
+                    <label for="relatoPrisao" class="form-label">Conteúdo:</label>
+                    <textarea class="form-control" id="relatoPrisao" rows="6" placeholder="Digite o texto do documento aqui..."></textarea>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-4">
+                    <label for="nomeOficial" class="form-label">Nome do Oficial Responsável:</label>
+                    <input type="text" class="form-control" id="nomeOficial" placeholder="Nome do Oficial" />
+                </div>
+                <div class="col-md-4">
+                    <label for="cargoOficial" class="form-label">Cargo do Oficial Responsável:</label>
+                    <input type="text" class="form-control" id="cargoOficial" placeholder="Cargo do Oficial" />
+                </div>
+            </div>
+            <div class="row my-5 ">
+                <div class="col-12 d-grid">
+                    <button type="button" id="btnGerar" class="btn btn-dark" onclick="elaborarInformativo()">Gerar documento.</button>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script>
+        function elaborarInformativo() {
+            const texto = document.getElementById('relatoPrisao').value.trim();
+            const nomeOficial = document.getElementById('nomeOficial').value.trim();
+            const cargoOficial = document.getElementById('cargoOficial').value.trim();
+
+            if (!texto) {
+                alert('Por favor, escreva algum conteúdo para gerar o documento.');
+                return;
+            }
+            if (!nomeOficial) {
+                alert('Por favor, informe o nome do oficial responsável.');
+                return;
+            }
+            if (!cargoOficial) {
+                alert('Por favor, informe o cargo do oficial responsável.');
+                return;
+            }
+
+            // Preenche o conteúdo no parágrafo #p1 e limpa o #p2
+            document.getElementById('p1').innerHTML = texto.replace(/\n/g, '<br>');
+            document.getElementById('p2').innerHTML = '';
+
+            // Preenche assinatura e cargo
+            document.getElementById('assinaturaResp').textContent = nomeOficial;
+            document.getElementById('cargoAssinatura').textContent = cargoOficial;
+
+            // Limpa data atual
+            document.getElementById('dataAtual').textContent = '';
+
+            // Mostrar a seção do documento
+            document.getElementById('showOnPrint').style.display = 'block';
+
+            // Opcional: esconder a parte do formulário
+            // document.getElementById('hideOnPrint').style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>
